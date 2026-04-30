@@ -1,7 +1,10 @@
-#include <iostream>
+#include <QApplication>
+#include <QWidget>
 
-int main(int argc, char** argv)
-{
-    std::cout << "Hello cnotes\n";
-    return 0;
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+    QWidget window;
+    window.resize(400, 300);
+    window.show();
+    return app.exec();
 }
