@@ -16,9 +16,17 @@ macro(set_lang_resources_copier TARGET_NAME)
     add_dependencies(${TARGET_NAME} ${TARGET_NAME}_copy_lang_assets)
 endmacro()
 
-function(process_resources DIRECTORY FILE_PATTERN)
+macro(redirect_ui_dir TARGET_NAME DIRECTORY)
 
-    file(GLOB_RECURSE TARGET_RSCS RELATIVE ${DIRECTORY} ${FILE_PATTERN})
+    set_target_properties(${TARGET_NAME} PROPERTIES
+        AUTOUIC_SEARCH_PATHS
+            "${DIRECTORY}"
+    )
+endmacro()
+
+function(process_resources TARGET_DIRECTORY FILE_PATTERN)
+
+    file(GLOB_RECURSE TARGET_RSCS RELATIVE ${TARGET_DIRECTORY} ${FILE_PATTERN})
     foreach(RSC_FILE ${TARGET_RSCS})
         message(STATUS "Processing ${RSC_FILE}")
         execute_process(

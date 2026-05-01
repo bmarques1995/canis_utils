@@ -1,12 +1,16 @@
 set(TARGET_NAME cnotes)
 
-#process_resources(${CMAKE_CURRENT_SOURCE_DIR} "resources/*.qrc")
+process_resources(${CMAKE_CURRENT_SOURCE_DIR} "assets/*.qrc")
 #process_translations(${CMAKE_CURRENT_SOURCE_DIR} "resources/*.ts.xml")
 
 file(GLOB_RECURSE CNOTES_SRCS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "src/*.cpp")
 file(GLOB_RECURSE CNOTES_HDRS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "src/*.hpp")
+file(GLOB_RECURSE CNOTES_UIS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "ui/*.ui")
+file(GLOB_RECURSE CNOTES_RSCS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "assets/*.cpp")
 
-add_executable(${TARGET_NAME} ${CNOTES_SRCS} ${CNOTES_HDRS})
+
+add_executable(${TARGET_NAME} ${CNOTES_SRCS} ${CNOTES_HDRS} ${CNOTES_UIS} ${CNOTES_RSCS})
+redirect_ui_dir(${TARGET_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/ui)
 
 if(WIN32)
     target_compile_definitions(${TARGET_NAME} PUBLIC WIN32_LEAN_AND_MEAN)
