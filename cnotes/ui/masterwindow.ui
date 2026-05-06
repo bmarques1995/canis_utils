@@ -56,7 +56,27 @@
                 <string>Alt+F4</string>
             </property>
         </action>
+        <widget class="QWidget" name="centralWidget">
+			<widget class="Canis::Shared::DroppableTabWidget" name="tabWidget">
+				<property name="geometry">
+					<rect>
+						<x>50</x>
+						<y>40</y>
+						<width>521</width>
+						<height>311</height>
+					</rect>
+				</property>
+			</widget>
+		</widget>
+		<widget class="QStatusBar" name="statusBar" />
     </widget>
+	<customwidgets>
+		<customwidget>
+			<class>Canis::Shared::DroppableTabWidget</class>
+			<extends>QTabBar</extends>
+			<header>DroppableTabWidget.hpp</header>
+		</customwidget>
+	</customwidgets>
     <resources/>
     <connections/>
 </ui>
