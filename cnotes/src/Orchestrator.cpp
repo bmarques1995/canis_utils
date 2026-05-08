@@ -4,13 +4,15 @@ extern int qInitResources();
 extern int qCleanupResources();
 
 Canis::Notes::Orchestrator::Orchestrator(int argc, char** argv) :
-	m_App(argc, argv)
+	QApplication(argc, argv)
 {
 	qInitResources();
-	m_Window = std::make_unique<MasterWindow>();
-	m_Window->resize(800, 600);
-	m_Window->show();
-	//m_Window.setWindowTitle("cnotes [untitled*]");
+	QUuid id = QUuid::createUuid();
+	auto idTreated = id.toString();
+	m_Windows[idTreated].reset(new MasterWindow(idTreated, this));
+	m_Windows[idTreated]->resize(800, 600);
+	m_Windows[idTreated]->show();
+	//m_Window.setWindowTitle("cnotes");
 }
 
 Canis::Notes::Orchestrator::~Orchestrator()
@@ -20,8 +22,13 @@ Canis::Notes::Orchestrator::~Orchestrator()
 
 void Canis::Notes::Orchestrator::Run()
 {
-	while (m_Window->isRunning())
+	while (m_Windows.size() > 0)
 	{
-		m_App.processEvents();
+		processEvents();
 	}
+}
+
+void Canis::Notes::Orchestrator::CloseWindow(QString uuid)
+{
+	m_Windows.erase(uuid);
 }

@@ -3,12 +3,14 @@
 #include <QTextEdit>
 #include "DroppableTabBar.hpp"
 #include <QTabWidget>
+#include "Orchestrator.hpp"
 
-Canis::Notes::MasterWindow::MasterWindow(QWidget* parent) :
+Canis::Notes::MasterWindow::MasterWindow(QString uuid, Orchestrator* orchestrator, QWidget* parent) :
 	m_Running(true),
 	m_TabCount(2),
 	QMainWindow(parent),
-	ui(new Ui::MasterWindow)
+	ui(new Ui::MasterWindow),
+	m_Uuid(uuid)
 {
 	ui->setupUi(this);
 	setCentralWidget(ui->tabWidget);
@@ -22,6 +24,7 @@ Canis::Notes::MasterWindow::MasterWindow(QWidget* parent) :
 	connect(ui->tabWidget, &QTabWidget::tabCloseRequested, this, &MasterWindow::onTabCloseRequested);
 	connect(ui->tabWidget->customTabBar(), &Shared::DroppableTabBar::tabDetached,
 		this, &MasterWindow::onTabDetached);
+	connect(this, &MasterWindow::closeWindow, orchestrator, &Orchestrator::CloseWindow);
 }
 
 Canis::Notes::MasterWindow::~MasterWindow()
@@ -36,9 +39,25 @@ bool Canis::Notes::MasterWindow::isRunning() const
 void Canis::Notes::MasterWindow::closeEvent(QCloseEvent* event)
 {
 	m_Running = false;
+	emit closeWindow(m_Uuid);
 }
 
 void Canis::Notes::MasterWindow::onTabDetached(int index, QPoint globalPos)
+{
+	/*QWidget* widget = ui->tabWidget->widget(index);
+	QString title = ui->tabWidget->tabText(index);
+
+	ui->tabWidget->removeTab(index);
+
+	MasterWindow* window = new MasterWindow(widget);
+	window->move(globalPos);
+	window->show();
+
+	connect(window, &MasterWindow::reattachRequested,
+		this, &MasterWindow::reattachTab);*/
+}
+
+void Canis::Notes::MasterWindow::reattachTab(QWidget* content)
 {
 }
 
