@@ -5,7 +5,7 @@
 #include <QTabWidget>
 #include "Orchestrator.hpp"
 
-Canis::Notes::MasterWindow::MasterWindow(QString uuid, Orchestrator* orchestrator, QWidget* parent) :
+Canis::Notes::MasterWindow::MasterWindow(QUuid uuid, QWidget* parent) :
 	m_Running(true),
 	m_TabCount(2),
 	QMainWindow(parent),
@@ -24,7 +24,6 @@ Canis::Notes::MasterWindow::MasterWindow(QString uuid, Orchestrator* orchestrato
 	connect(ui->tabWidget, &QTabWidget::tabCloseRequested, this, &MasterWindow::onTabCloseRequested);
 	connect(ui->tabWidget->customTabBar(), &Shared::DroppableTabBar::tabDetached,
 		this, &MasterWindow::onTabDetached);
-	connect(this, &MasterWindow::closeWindow, orchestrator, &Orchestrator::CloseWindow);
 }
 
 Canis::Notes::MasterWindow::~MasterWindow()

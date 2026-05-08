@@ -5,9 +5,9 @@
 #include "MasterWindow.hpp"
 #include <QTranslator>
 #include <memory>
-#include <QScopedPointer>
-#include <unordered_map>
+#include <QHash>
 #include <QUuid>
+#include "UuidHash.hpp"
 
 namespace Canis
 {
@@ -23,12 +23,16 @@ namespace Canis
 			void Run();
 		
 		public slots:
-			void CloseWindow(QString uuid);
+			void CloseWindow(QUuid uuid);
 
 		private:
 			QString m_ProgramPath;
 			QTranslator m_Translator;
-			std::unordered_map<QString, QScopedPointer<MasterWindow>> m_Windows;
+			std::unordered_map<
+				QUuid,
+				std::unique_ptr<MasterWindow>,
+				QUuidHash
+			> m_Windows;
 			size_t m_WindowCount = 0; 
 		};
 	}

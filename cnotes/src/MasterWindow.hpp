@@ -3,6 +3,7 @@
 #include <QMainWindow>
 #include <QFile>
 #include <cstdint>
+#include <QUuid>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,7 +20,7 @@ namespace Canis
         {
 			Q_OBJECT
         public:
-            MasterWindow(QString uuid, Orchestrator* orchestrator, QWidget *parent = nullptr);
+            MasterWindow(QUuid uuid, QWidget *parent = nullptr);
 			~MasterWindow();
             
             bool isRunning() const;
@@ -28,7 +29,7 @@ namespace Canis
         signals:
             void reattachRequested(QWidget* content);
 
-            void closeWindow(QString uuid);
+            void closeWindow(QUuid uuid);
 
         public slots:
             void onTabCloseRequested(int index);
@@ -43,7 +44,7 @@ namespace Canis
 			bool m_Running;
             uint32_t m_TabCount;
             static size_t s_InstanceCount;
-            QString m_Uuid;
+            QUuid m_Uuid;
         };   
     }
 }

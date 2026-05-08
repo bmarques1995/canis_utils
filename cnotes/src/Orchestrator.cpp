@@ -8,11 +8,11 @@ Canis::Notes::Orchestrator::Orchestrator(int argc, char** argv) :
 {
 	qInitResources();
 	QUuid id = QUuid::createUuid();
-	auto idTreated = id.toString();
-	m_Windows[idTreated].reset(new MasterWindow(idTreated, this));
-	m_Windows[idTreated]->resize(800, 600);
-	m_Windows[idTreated]->show();
+	m_Windows.emplace(id, std::make_unique<MasterWindow>(id));
+	m_Windows[id]->resize(800, 600);
+	m_Windows[id]->show();
 	//m_Window.setWindowTitle("cnotes");
+	connect(m_Windows[id].get(), &MasterWindow::closeWindow, this, &Orchestrator::CloseWindow);
 }
 
 Canis::Notes::Orchestrator::~Orchestrator()
@@ -28,7 +28,7 @@ void Canis::Notes::Orchestrator::Run()
 	}
 }
 
-void Canis::Notes::Orchestrator::CloseWindow(QString uuid)
+void Canis::Notes::Orchestrator::CloseWindow(QUuid uuid)
 {
 	m_Windows.erase(uuid);
 }
