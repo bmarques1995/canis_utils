@@ -4,6 +4,7 @@
 #include <QFile>
 #include <cstdint>
 #include <QUuid>
+#include "UuidHash.hpp"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -18,6 +19,7 @@ namespace Canis
         struct Orchestrator;
         class MasterWindow : public QMainWindow
         {
+            friend class Orchestrator;
 			Q_OBJECT
         public:
             MasterWindow(QUuid uuid, QWidget *parent = nullptr);
@@ -30,6 +32,10 @@ namespace Canis
             void reattachRequested(QWidget* content);
 
             void closeWindow(QUuid uuid);
+            void instantiateWindow(QUuid uuid);
+
+            void closeEditor(QUuid uuid);
+			void instantiateEditor(QUuid uuid);
 
         public slots:
             void onTabCloseRequested(int index);
@@ -45,6 +51,9 @@ namespace Canis
             uint32_t m_TabCount;
             static size_t s_InstanceCount;
             QUuid m_Uuid;
+
+            void closeAllTabs();
+			void addTab(QWidget* content, QString title);
         };   
     }
 }

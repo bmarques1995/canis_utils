@@ -4,6 +4,7 @@
 #include <QLocale>
 #include "MasterWindow.hpp"
 #include <QTranslator>
+#include <QTextEdit>
 #include <memory>
 #include <QHash>
 #include <QUuid>
@@ -24,6 +25,9 @@ namespace Canis
 		
 		public slots:
 			void CloseWindow(QUuid uuid);
+			void CloseEditor(QUuid uuid);
+			void NewWindow(QUuid uuid);
+			void NewEditor(QUuid uuid);
 
 		private:
 			QString m_ProgramPath;
@@ -33,6 +37,12 @@ namespace Canis
 				std::unique_ptr<MasterWindow>,
 				QUuidHash
 			> m_Windows;
+			std::unordered_map<
+				QUuid,
+				std::unique_ptr<CustomTextEdit>,
+				QUuidHash
+			> m_Editors;
+			std::unordered_map<QUuid, QUuid, QUuidHash> m_EditorsOwnership;
 			size_t m_WindowCount = 0; 
 		};
 	}

@@ -18,8 +18,6 @@ Canis::Notes::MasterWindow::MasterWindow(QUuid uuid, QWidget* parent) :
 	ui->tabWidget->setMovable(true);
 	ui->tabWidget->setDocumentMode(true);
 	ui->tabWidget->setAcceptDrops(true);
-	ui->tabWidget->addTab(new QTextEdit, "Untitled");
-	ui->tabWidget->addTab(new QTextEdit, "Untitled");
 
 	connect(ui->tabWidget, &QTabWidget::tabCloseRequested, this, &MasterWindow::onTabCloseRequested);
 	connect(ui->tabWidget->customTabBar(), &Shared::DroppableTabBar::tabDetached,
@@ -38,18 +36,20 @@ bool Canis::Notes::MasterWindow::isRunning() const
 void Canis::Notes::MasterWindow::closeEvent(QCloseEvent* event)
 {
 	m_Running = false;
+	closeAllTabs();
 	emit closeWindow(m_Uuid);
 }
 
 void Canis::Notes::MasterWindow::onTabDetached(int index, QPoint globalPos)
 {
-	/*QWidget* widget = ui->tabWidget->widget(index);
+	/*CustomTextEdit* tabItem = reinterpret_cast<CustomTextEdit*>(ui->tabWidget->widget(index));
 	QString title = ui->tabWidget->tabText(index);
 
 	ui->tabWidget->removeTab(index);
 
-	MasterWindow* window = new MasterWindow(widget);
-	window->move(globalPos);
+	emit instantiateWindow(tabItem->uuid());*/
+
+	/*window->move(globalPos);
 	window->show();
 
 	connect(window, &MasterWindow::reattachRequested,
@@ -62,8 +62,7 @@ void Canis::Notes::MasterWindow::reattachTab(QWidget* content)
 
 void Canis::Notes::MasterWindow::on_actionNew_triggered()
 {
-	ui->tabWidget->addTab(new QTextEdit, "Untitled");
-	m_TabCount++;
+	emit instantiateEditor(m_Uuid);
 }
 
 void Canis::Notes::MasterWindow::on_actionExit_triggered()
@@ -71,11 +70,27 @@ void Canis::Notes::MasterWindow::on_actionExit_triggered()
 	this->close();
 }
 
+void Canis::Notes::MasterWindow::closeAllTabs()
+{
+	auto numTabs = ui->tabWidget->count();
+	for (int i = 0; i < numTabs; i++)
+	{
+		onTabCloseRequested(numTabs - i - 1);
+	}
+}
+
+void Canis::Notes::MasterWindow::addTab(QWidget* content, QString title)
+{
+	ui->tabWidget->addTab(content, "Untitled");
+	m_TabCount++;
+}
+
 void Canis::Notes::MasterWindow::onTabCloseRequested(int index)
 {
-	QWidget* tabItem = ui->tabWidget->widget(index);
+	CustomTextEdit* tabItem = reinterpret_cast<CustomTextEdit*>(ui->tabWidget->widget(index));
 	ui->tabWidget->removeTab(index);
-	delete tabItem;
+	if(tabItem != nullptr)
+		emit closeEditor(tabItem->uuid());
 	m_TabCount--;
 	if(m_TabCount == 0)
 	{
